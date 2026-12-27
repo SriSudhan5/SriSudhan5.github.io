@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sri Sudhan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#8fb0ff}a:hover{color:#c3d4ff}
+</style>
+</head>
+<body style="background:#0e1117">
+<div style="background:#0e1117;color:#eef1f6;font-family:Inter,sans-serif;line-height:1.6">
+<div style="max-width:1040px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:72px">
+
+<nav style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Sri Sudhan</span>
+<div style="display:flex;gap:24px">
+<a href="#research" style="padding:10px 0">Research</a>
+<a href="#thinking" style="padding:10px 0">Thinking</a>
+<a href="#contact" style="padding:10px 0">Contact</a>
+</div>
+</nav>
+
+<header style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:52px;line-height:1.08">I study how robot arms move.</h1>
+<p style="margin:0;font-size:18px;color:#b4bccb">PhD scholar (2027) at IIT Palakkad, working on kinematics and medical robotics.</p>
+<p style="margin:0;font-size:15px;color:#98a2b3">Move your pointer over the arm. It solves its own joint angles to follow you.</p>
+</div>
+<div style="flex:1 1 320px;min-width:0">
+<svg viewBox="0 0 400 320" role="img" aria-label="A three-joint planar robot arm that follows the pointer" id="arm" style="width:100%;height:auto;display:block;background:#171c26;border-radius:12px;touch-action:none;cursor:crosshair">
+<circle cx="200" cy="260" r="220" fill="none" stroke="#3a4355" stroke-dasharray="4 8"></circle>
+<path d="M160 292 L240 292 L222 262 L178 262 Z" fill="#39435a"></path>
+<rect x="148" y="292" width="104" height="10" rx="3" fill="#4b5670"></rect>
+<polyline id="s1" points="" fill="none" stroke="#f29f3d" stroke-width="26" stroke-linecap="round"></polyline>
+<polyline id="s2" points="" fill="none" stroke="#f29f3d" stroke-width="19" stroke-linecap="round"></polyline>
+<polyline id="s3" points="" fill="none" stroke="#c9d1df" stroke-width="12" stroke-linecap="round"></polyline>
+<polyline id="grip" points="" fill="none" stroke="#eef1f6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="200" cy="260" r="17" fill="#2b3342" stroke="#eef1f6" stroke-width="3"></circle>
+<circle cx="200" cy="260" r="3" fill="#eef1f6"></circle>
+<circle class="j1" r="13" fill="#2b3342" stroke="#eef1f6" stroke-width="3"></circle>
+<circle class="j1" r="3" fill="#eef1f6"></circle>
+<circle class="j2" r="9" fill="#2b3342" stroke="#eef1f6" stroke-width="3"></circle>
+<circle class="j2" r="3" fill="#eef1f6"></circle>
+</svg>
+</div>
+</header>
+
+<section id="research" style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px">Research</h2>
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 240px;border-top:2px solid #eef1f6;padding-top:16px"><h3 style="margin:0;font-size:18px">Kinematics</h3></div>
+<div style="flex:1 1 240px;border-top:2px solid #eef1f6;padding-top:16px"><h3 style="margin:0;font-size:18px">Motion planning</h3></div>
+<div style="flex:1 1 240px;border-top:2px solid #eef1f6;padding-top:16px"><h3 style="margin:0;font-size:18px">Medical robotics</h3></div>
+</div>
+</section>
+
+<section id="thinking" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px">What I'm thinking about</h2>
+<div style="border-top:1px solid #2b3342;padding-top:16px"><h3 style="margin:0 0 4px;font-size:18px">Motion planning for cuspidal robots</h3><p style="margin:0;color:#b4bccb">With Durgesh Salunkhe.</p></div>
+</section>
+
+<footer id="contact" style="border-top:2px solid #eef1f6;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 32px">
+<a href="https://github.com/SriSudhan5">github.com/SriSudhan5</a><a href="mailto:snsrisudhan@gmail.com">snsrisudhan@gmail.com</a>
+</footer>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function draw(tx, ty) {
+    const L1 = 100, L2 = 85, L3 = 35, bx = 200, by = 260;
+    const dx = tx - bx, dy = ty - by;
+    const phi = Math.atan2(dy, dx);
+    let wx = dx - L3 * Math.cos(phi), wy = dy - L3 * Math.sin(phi);
+    const a = Math.atan2(wy, wx);
+    const r = Math.min(L1 + L2 - 0.01, Math.max(L1 - L2 + 0.01, Math.hypot(wx, wy)));
+    const c2 = (r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2);
+    const q2 = Math.acos(Math.max(-1, Math.min(1, c2))) * (dx >= 0 ? 1 : -1);
+    const q1 = a - Math.atan2(L2 * Math.sin(q2), L1 + L2 * Math.cos(q2));
+    const x1 = bx + L1 * Math.cos(q1), y1 = by + L1 * Math.sin(q1);
+    const x2 = x1 + L2 * Math.cos(q1 + q2), y2 = y1 + L2 * Math.sin(q1 + q2);
+    const x3 = x2 + L3 * Math.cos(phi), y3 = y2 + L3 * Math.sin(phi);
+    const set = (id, v) => $(id).setAttribute('points', v);
+  set('s1', [bx,by,x1,y1].join(' '));
+  set('s2', [x1,y1,x2,y2].join(' '));
+  set('s3', [x2,y2,x3,y3].join(' '));
+  set('grip', [[14,-9],[0,-9],[0,9],[14,9]].map(([u,v]) => (x3 + u*Math.cos(phi) - v*Math.sin(phi)) + ',' + (y3 + u*Math.sin(phi) + v*Math.cos(phi))).join(' '));
+  [[x1,y1],[x2,y2]].forEach(([x,y], i) => document.querySelectorAll('.j'+(i+1)).forEach(c => { c.setAttribute('cx', x); c.setAttribute('cy', y); }));
+}
+const move = e => { const b = $('arm').getBoundingClientRect(); draw((e.clientX-b.left)*400/b.width, (e.clientY-b.top)*320/b.height); };
+$('arm').addEventListener('pointermove', move);
+$('arm').addEventListener('pointerdown', move);
+draw(300, 110);
+</script>
+</body>
+</html>
